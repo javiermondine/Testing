@@ -26,6 +26,11 @@ describe('reverseString', () => {
   test('throws on non-string', () => {
     expect(() => reverseString(null)).toThrow(TypeError);
   });
+  
+  test('reverses strings with emoji and surrogate pairs', () => {
+    // This is an advanced edge case — proper reversal must keep emoji intact
+    expect(reverseString('a💖b')).toBe('b💖a');
+  });
 });
 
 describe('calculator', () => {
@@ -41,6 +46,13 @@ describe('caesarCipher', () => {
   test('wraps z to a', () => expect(caesarCipher('xyz', 3)).toBe('abc'));
   test('preserves case and punctuation', () => expect(caesarCipher('Hello, World!', 5)).toBe('Mjqqt, Btwqi!'));
   test('negative shift works', () => expect(caesarCipher('abc', -1)).toBe('zab'));
+  test('large shifts wrap correctly (shift > 26)', () => {
+    expect(caesarCipher('abc', 27)).toBe('bcd');
+    expect(caesarCipher('ABC', 52)).toBe('ABC');
+  });
+  test('non-integer shift throws', () => {
+    expect(() => caesarCipher('abc', 1.5)).toThrow(TypeError);
+  });
 });
 
 describe('analyzeArray', () => {
@@ -51,4 +63,16 @@ describe('analyzeArray', () => {
     expect(analyzeArray([7])).toEqual({ average: 7, min: 7, max: 7, length: 1 });
   });
   test('throws on non-array', () => expect(() => analyzeArray('not')).toThrow(TypeError));
+  test('empty array returns nulls and length 0', () => {
+    expect(analyzeArray([])).toEqual({ average: null, min: null, max: null, length: 0 });
+  });
+  test('array may contain number-like strings', () => {
+    const res = analyzeArray(["2", 3, "4"]);
+    // check keys and numeric results
+    expect(Object.keys(res)).toContain('average');
+    expect(res).toEqual({ average: 3, min: 2, max: 4, length: 3 });
+  });
+  test('throws if array has non-numeric values', () => {
+    expect(() => analyzeArray([1, 'a', 3])).toThrow(TypeError);
+  });
 });
