@@ -1,0 +1,14 @@
+{
+  "name": "testing-exercises",
+  "version": "1.0.0",
+  "description": "Testing practice for The Odin Project exercises",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "jest --watchAll=false --runInBand"
+  },
+  "author": "javiermondine",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
